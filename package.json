@@ -1,0 +1,15 @@
+{
+  "name": "fityk-web",
+  "version": "0.1.0",
+  "description": "Peak fitting in the browser: a TypeScript port of fityk",
+  "license": "GPL-2.0-or-later",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "build": "node --disable-warning=ExperimentalWarning build.mjs",
+    "check": "tsc",
+    "test": "node --test 'test/*.test.ts'",
+    "start": "npm run build && python3 -m http.server 8000 --directory dist"
+  }
+}

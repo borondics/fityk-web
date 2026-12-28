@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fityk web</title>
+<meta name="description" content="Peak fitting in the browser: a TypeScript port of fityk. Your data stays on your computer.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 27C11 27 11 5 16 5s5 22 14 22' fill='none' stroke='%23257de0' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <h1>fityk <span>web</span></h1>
+  <div class="group">
+    <button id="open" title="Open data files, .fit scripts or .lua scripts. You can also drop files on the page.">Open…</button>
+    <input id="file" type="file" multiple hidden>
+    <label class="sr" for="example">Example</label>
+    <select id="example"><option value="">Examples</option></select>
+    <button id="save" title="Download the whole session as a .fit script">Save session</button>
+  </div>
+  <div class="group">
+    <label class="sr" for="ftype">Function type</label>
+    <select id="ftype"></select>
+    <button id="guess" title="Guess the function's parameters from the data and add it to the model">Add</button>
+    <button id="fit" class="primary">Fit</button>
+    <button id="undo" title="Go back to the previous parameters">Undo</button>
+    <button id="redo">Redo</button>
+  </div>
+</header>
+<main>
+  <section id="plotpane" aria-label="Plot">
+    <div class="plotbar">
+      <div class="modes" role="radiogroup" aria-label="What dragging on the plot does">
+        <label title="Drag to zoom, double-click to see everything"><input type="radio" name="mode" value="zoom" checked>Zoom</label>
+        <label title="Drag over a peak to add a function there"><input type="radio" name="mode" value="peak">Add peak</label>
+        <label title="Drag to include points in the fit"><input type="radio" name="mode" value="on">Activate</label>
+        <label title="Drag to leave points out of the fit"><input type="radio" name="mode" value="off">Exclude</label>
+      </div>
+      <button id="all">Show all</button>
+      <label><input type="checkbox" id="logy"> log y</label>
+      <div class="legend" aria-hidden="true">
+        <span><i class="dot data"></i>data</span><span><i class="dot off"></i>excluded</span>
+        <span><i class="line model"></i>model</span><span><i class="line comp"></i>functions</span>
+      </div>
+    </div>
+    <div id="plotbox"><canvas id="plot" tabindex="0" aria-label="Data, model and residuals"></canvas><div id="tip" hidden></div></div>
+  </section>
+  <aside aria-label="Datasets and parameters">
+    <h2>Datasets</h2><div id="datasets"></div>
+    <h2>Fit</h2><div id="stats"></div>
+    <h2>Functions</h2><div id="functions"></div>
+    <div id="varbox"><h2>Variables</h2><div id="variables"></div></div>
+    <div id="filebox"><h2>Files</h2><div id="files"></div></div>
+  </aside>
+  <section id="bottom" aria-label="Commands and scripts">
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-console" aria-selected="true" aria-controls="console">Console</button>
+      <button role="tab" id="tab-script" aria-selected="false" aria-controls="script">Script</button>
+    </div>
+    <div id="console" role="tabpanel" aria-labelledby="tab-console">
+      <div id="out" role="log"></div>
+      <form id="cmdform"><label for="cmd">=-&gt;</label>
+        <input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="fityk command, e.g.  guess Gaussian   or   info fit"></form>
+    </div>
+    <div id="script" role="tabpanel" aria-labelledby="tab-script" hidden>
+      <div class="scriptbar">
+        <label for="lang">Language</label>
+        <select id="lang"><option value="fit">fityk (.fit)</option><option value="lua">Lua (.lua)</option></select>
+        <button id="run" class="primary" title="Ctrl/Cmd+Enter">Run</button>
+        <button id="savescript">Download</button>
+      </div>
+      <textarea id="editor" spellcheck="false" aria-label="Script" placeholder="# write or open a script, then press Run"></textarea>
+    </div>
+  </section>
+</main>
+<footer>Everything runs in your browser; files are not uploaded.
+  A port of <a href="https://fityk.nieto.pl/">fityk</a> by Marcin Wojdyr. GPL-2.0-or-later.
+  <a href="https://github.com/borondics/fityk-web">Source</a></footer>
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>
